@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNANDES - Generalidades del Derecho Laboral Boliviano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --navy: #001F3F;
+            --navy-light: #003366;
+            --gold: #B8860B;
+            --gold-light: #DAA520;
+            --pearl: #F4F6F8;
+            --white: #FFFFFF;
+            --text: #1F2937;
+            --border: #E5E7EB;
+            --shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: #111827; /* Fondo oscuro exterior de sala de conferencias */
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        /* CONTENEDOR PRINCIPAL DEL SLIDESHOW */
+        .presentation-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ESTRUCTURA DE CADA DIAPOSITIVA (Ajustada al Viewport) */
+        .slide {
+            display: none; /* Se activa con JS */
+            width: 95vw;
+            max-width: 1280px;
+            height: 85vh;
+            max-height: 780px;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            flex-direction: column;
+            border: 1px solid #CCC;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* CARÁTULA PRINCIPAL (Requerimiento de Diseño UNANDES) */
+        .cover {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--navy) 0%, #002244 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 40px;
+        }
+        .cover .top-title { font-family: 'Cinzel'; font-size: 36px; letter-spacing: 6px; color: var(--gold); margin: 0; font-weight: 800; }
+        .cover h1 { font-family: 'Cinzel'; font-size: 42px; margin: 0; padding-bottom: 20px; border-bottom: 4px solid var(--gold); letter-spacing: 4px; max-width: 1000px; line-height: 1.2; }
+        .cover .author { font-family: 'Playfair Display'; font-size: 28px; color: var(--pearl); margin: 0; font-weight: 400; font-style: italic; }
+        .cover .academic-tag { font-family: 'Lato'; font-size: 14px; letter-spacing: 4px; text-transform: uppercase; opacity: 0.7; }
+
+        /* HEADER */
+        .header {
+            background-color: var(--white);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--navy);
+            z-index: 100;
+        }
+        .header .title-block { display: flex; flex-direction: column; }
+        .header .main-title { font-family: 'Cinzel'; font-size: 18px; color: var(--navy); font-weight: 800; }
+        .header .breadcrumb { font-family: 'Lato'; font-size: 11px; color: var(--gold); text-transform: uppercase; font-weight: 700; margin-top: 3px; }
+        .header i { font-size: 24px; color: var(--navy); }
+
+        /* CONTENIDO DE DIAPOSITIVA (CENTRADOS Y BALANCEADOS) */
+        .content {
+            flex-grow: 1;
+            padding: 20px 40px;
+            background-color: var(--pearl);
+            position: relative;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centrado vertical para evitar espacios muertos */
+            gap: 15px; /* Espaciado simétrico entre bloques */
+        }
+
+        /* SVG PARA CONECTORES */
+        .svg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* COMPONENTES DE DISEÑO NO LINEAL */
+        .ecosystem-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .ecosystem-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .central-hub-layout {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            gap: 20px;
+        }
+
+        .node-card {
+            background: var(--white);
+            border: 2px solid var(--navy);
+            border-radius: 12px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 20;
+            flex: 1;
+            max-width: 380px;
+        }
+        .node-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+        .node-card i { font-size: 26px; color: var(--gold); margin-bottom: 8px; }
+        .node-card h3 { font-family: 'Playfair Display'; font-size: 16px; color: var(--navy); margin: 0 0 8px 0; }
+        .node-card p { font-size: 12.5px; margin: 0; color: #4B5563; line-height: 1.4; }
+        .node-card ul { padding-left: 15px; margin: 5px 0 0 0; font-size: 12px; color: #4B5563; }
+        .node-card li { margin-bottom: 3px; }
+
+        .central-hub-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 6px solid var(--gold);
+            padding: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            z-index: 20;
+            flex-shrink: 0;
+        }
+        .central-hub-circle h2 { font-family: 'Cinzel'; font-size: 18px; margin: 0; line-height: 1.3; }
+        .central-hub-circle i { font-size: 34px; margin-bottom: 10px; color: var(--gold); }
+        .central-hub-circle p { font-size: 10.5px; margin-top: 8px; opacity: 0.8; }
+
+        /* FICHAS TÉCNICAS */
+        .ficha-tech {
+            background: var(--white);
+            padding: 18px 22px;
+            border-radius: 8px;
+            border-top: 6px solid var(--gold);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            position: relative;
+        }
+        .ficha-tech.navy-top { border-top-color: var(--navy); }
+        .ficha-tech.green-top { border-top-color: #2E7D32; }
+        .ficha-tech.red-top { border-top-color: #C62828; }
+        
+        .ficha-tech h4 { font-family: 'Cinzel'; font-size: 13.5px; margin: 0 0 8px 0; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+        
+        /* CAJAS VERBATIM */
+        .verbatim-panel {
+            background: var(--white);
+            border-left: 6px solid var(--gold);
+            padding: 15px 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.01);
+            position: relative;
+            z-index: 10;
+        }
+        .verbatim-panel::before {
+            content: "\f249";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            top: 12px;
+            font-size: 16px;
+            color: var(--gold);
+            opacity: 0.2;
+        }
+        .verbatim-label { font-weight: 700; color: var(--navy); display: block; margin-bottom: 4px; font-family: 'Cinzel'; font-size: 10px; letter-spacing: 1px; }
+        .verbatim-quote { font-family: 'Lato'; font-style: italic; font-size: 12.5px; color: #374151; line-height: 1.4; margin: 0; }
+
+        /* PREGUNTAS DETONANTES (Corregidas y elevadas en diseño) */
+        .trigger-questions-box {
+            background: linear-gradient(135deg, #FAF6EE 0%, #F5EFEB 100%);
+            border: 1px solid #E6D0A6;
+            border-radius: 12px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 15px rgba(184, 134, 11, 0.05);
+            z-index: 10;
+        }
+        .trigger-questions-box h4 { font-family: 'Cinzel'; color: var(--navy); margin: 0 0 8px 0; font-size: 12px; display: flex; align-items: center; gap: 8px; }
+        .trigger-questions-box h4 i { color: var(--gold); font-size: 14px; }
+        .trigger-questions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .trigger-item { font-size: 11.5px; line-height: 1.35; color: #374151; background: var(--white); padding: 10px 12px; border-radius: 6px; border-left: 3px solid var(--gold); display: flex; gap: 8px; }
+        .trigger-item.wide { grid-column: span 2; }
+        .trigger-item i { color: var(--gold); margin-top: 2px; font-size: 11px; }
+
+        /* FOOTER DE DIAPOSITIVA */
+        .footer {
+            background-color: #ECEFF1;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+            color: #546E7A;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-top: 1px solid #CFD8DC;
+        }
+
+        /* BOTONES DE NAVEGACIÓN LATERAL EXCLUSIVOS */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(0, 31, 63, 0.8);
+            border: 2px solid var(--gold);
+            color: white;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background-color: var(--gold);
+            color: var(--navy);
+            transform: translateY(-50%) scale(1.1);
+        }
+        #prev-btn { left: 10px; }
+        #next-btn { right: 10px; }
+
+        /* BARRA DE NAVEGACIÓN Y PROGRESO GENERAL */
+        .progress-indicator-container {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 1000;
+            background-color: rgba(0, 31, 63, 0.6);
+            padding: 4px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(184, 134, 11, 0.4);
+        }
+
+        /* TRANSICIÓN HORIZONTAL EFECTIVA */
+        @keyframes slideFade {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .slide.active {
+            animation: slideFade 0.45s ease-out forwards;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- BOTONES DE NAVEGACIÓN GENERAL -->
+    <div class="nav-btn" id="prev-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></div>
+    <div class="nav-btn" id="next-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></div>
+
+    <!-- MONITOR DE NAVEGACIÓN -->
+    <div class="progress-indicator-container" id="page-monitor">LÁMINA 1 / 17</div>
+
+    <div class="presentation-container">
+
+        <!-- LÁMINA 0: CARÁTULA PRINCIPAL -->
+        <div class="slide" id="slide0">
+            <div class="cover">
+                <div class="institution" style="margin-bottom: 20px; font-weight: 800; font-size: 32px;">UNANDES</div>
+                <div>
+                    <p style="font-size: 14px; letter-spacing: 4px; text-transform: uppercase; opacity: 0.8; margin-bottom: 10px;">Material de desarrollo para maestría — Documento de trabajo académico</p>
+                    <h1 style="font-size: 40px; border-bottom: 4px solid var(--gold); padding-bottom: 15px; max-width: 900px; margin: 0 auto;">GENERALIDADES DEL DERECHO LABORAL BOLIVIANO</h1>
+                    <div style="width: 180px; height: 3px; background: var(--gold); margin: 25px auto;"></div>
+                    <p style="font-size: 16px; opacity: 0.9; font-weight: 300;">Análisis dinámico de las relaciones de trabajo, evolución histórica y su regulación jurídica en el Estado Plurinacional</p>
+                </div>
+                <div class="author" style="margin-top: 30px; font-weight: 600;">M.Sc. Alberto Mercado Carrasco</div>
+            </div>
+        </div>
+
+        <!-- LÁMINA 1: UNIDAD I - INTRODUCCIÓN Y CONCEPTOS -->
+        <div class="slide" id="slide1">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">I. EL TRABAJO Y EL DERECHO LABORAL</span>
+                    <span class="breadcrumb">Introducción / I.1. Concepto de trabajo humano: Dimensión Social, Económica y Jurídica</span>
+                </div>
+                <i class="fa-solid fa-scale-unbalanced"></i>
+            </div>
+            <div class="content">
+                <svg class="svg-canvas">
+                    <line x1="280" y1="210" x2="480" y2="290" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5,5" />
+                    <line x1="1000" y1="210" x2="800" y2="290" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5,5" />
+                    <line x1="640" y1="500" x2="640" y2="560" stroke="var(--gold)" stroke-width="2" />
+                </svg>
+
+                <div class="central-hub-layout">
+                    <div class="node-card">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <h3>I.1. Dimensiones del Trabajo</h3>
+                        <p>El trabajo humano se distingue por poseer voluntad, conciencia y propósito. Rompe con concepciones reduccionistas:</p>
+                        <ul>
+                            <li><strong>Social:</strong> Estructura la identidad, relaciones sociales e inserción en la comunidad.</li>
+                            <li><strong>Económica:</strong> Genera riqueza, distribuye recursos y marca la asimetría de negociación.</li>
+                            <li><strong>Jurídica:</strong> Genera derechos y obligaciones al prestarse por cuenta ajena, bajo subordinación.</li>
+                        </ul>
+                    </div>
+
+                    <div class="central-hub-circle">
+                        <i class="fa-solid fa-person-digging"></i>
+                        <h2>TRABAJO HUMANO</h2>
+                        <p>No es una mercancía sino una expresión de la dignidad humana que merece protección especial (Américo Plá Rodríguez, 1975).</p>
+                    </div>
+
+                    <div class="node-card">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>La Tutela de Dignidad</h3>
+                        <p>Reconocido explícitamente en el Régimen Constitucional de Bolivia:</p>
+                        <ul>
+                            <li><strong>Art. 46.I.1 CPE:</strong> "Trabajo digno... con seguridad industrial, higiene y salud ocupacional, sin discriminación, y con remuneración justa..."</li>
+                            <li><strong>Mandato Vinculante:</strong> No es un ideal lejano, es un principio fundamental que asiste a toda relación de trabajo.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="verbatim-panel">
+                    <span class="verbatim-label">CONCEPTO ACADÉMICO COHERENTE</span>
+                    <p class="verbatim-quote">"El trabajo humano es una expresión de la dignidad humana que merece protección especial por parte del ordenamiento jurídico, distinguiéndose por generar una diferencia relacional y jurídica que asiste al más débil."</p>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad I</span><span>Página 01</span></div>
+        </div>
+
+        <!-- LÁMINA 2: UNIDAD I - CATEGORÍAS Y TRABAJO DEPENDIENTE -->
+        <div class="slide" id="slide2">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">I. EL TRABAJO Y EL DERECHO LABORAL</span>
+                    <span class="breadcrumb">I.2. Diferencia entre Trabajo, Empleo, Ocupación y Fuente Laboral / I.3. Trabajo Dependiente y Autónomo</span>
+                </div>
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="content">
+                <div class="ecosystem-3col">
+                    <div class="ficha-tech navy-top">
+                        <h4>I.2. Precisiones Técnicas de Categoría</h4>
+                        <ul style="font-size: 11.5px; padding-left: 12px; margin: 0;">
+                            <li><strong>Trabajo:</strong> Concepto amplio de toda actividad humana productiva, remunerada o no, dependiente o independiente.</li>
+                            <li><strong>Empleo:</strong> Categoría específica del trabajo subordinado, remunerado y regulado contractualmente.</li>
+                            <li><strong>Ocupación:</strong> Oficio, profesión o tipo de labor estadística específica de la persona.</li>
+                            <li><strong>Fuente Laboral:</strong> Estabilidad de rango constitucional (Art. 46.I.2 CPE: "Fuente laboral estable, equitativa y satisfactoria").</li>
+                        </ul>
+                    </div>
+
+                    <div class="ficha-tech">
+                        <h4>I.3. Trabajo Dependiente</h4>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563; margin: 0 0 5px 0;">Se caracteriza por la subordinación, dirección, control y fiscalización del empleador, donde el trabajador no asume el riesgo económico.</p>
+                        <div style="font-size: 11px; background: var(--pearl); padding: 6px; border-left: 3px solid var(--gold); border-radius: 4px;">
+                            <strong>DS 28699 Art. 2:</strong> "Relación de dependencia y subordinación, prestación por cuenta ajena, y percepción de remuneración o salario..."
+                        </div>
+                    </div>
+
+                    <div class="ficha-tech red-top">
+                        <h4>I.3. Trabajo Autónomo</h4>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563; margin: 0;">Es aquel que se realiza por cuenta y riesgo propios (ej: profesionales independientes, artesanos). El prestador asume los riesgos, fija sus horarios, herramientas y carece de dirección fáctica ajena.</p>
+                        <p style="font-size: 11px; color: #546E7A; margin-top: 5px; font-weight: bold;">Recomendación OIT N° 198: Prioridad de los hechos reales sobre las denominaciones de las partes.</p>
+                    </div>
+                </div>
+
+                <div class="verbatim-panel">
+                    <span class="verbatim-label">DECRETO SUPREMO N° 28699 (ARTÍCULO 2) — VERBATIM</span>
+                    <p class="verbatim-quote">"Constituyen características esenciales de la relación laboral la relación de dependencia y subordinación del trabajador respecto del empleador, la prestación de trabajo por cuenta ajena, y la percepción de remuneración o salario en cualquiera de sus formas y modalidades."</p>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad I</span><span>Página 02</span></div>
+        </div>
+
+        <!-- LÁMINA 3: UNIDAD I - CONFLICTO, CONCEPTO Y AUTONOMÍA -->
+        <div class="slide" id="slide3">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">I. EL TRABAJO Y EL DERECHO LABORAL</span>
+                    <span class="breadcrumb">I.4. Conflicto Capital-Trabajo / I.5. Concepto / I.6. Objeto y Fines / I.7. Sujetos / I.8. Ámbitos / I.9. Autonomía</span>
+                </div>
+                <i class="fa-solid fa-code-branch"></i>
+            </div>
+            <div class="content">
+                <div class="ecosystem-3col">
+                    <div class="ficha-tech navy-top">
+                        <h4>I.4. Conflicto Capital y Trabajo</h4>
+                        <p style="font-size: 11px; line-height: 1.4; color: #4B5563;">La Revolución Industrial transformó las relaciones imponiendo asimetrías brutales. La libre contratación civil resultó en una ficción de igualdad contractual:</p>
+                        <div style="font-size: 11px; background: var(--pearl); padding: 5px; border-left: 2px solid var(--gold); border-radius: 4px; font-style: italic;">
+                            "El derecho del trabajo nació para compensar la desigualdad económica mediante una desigualdad jurídica a favor del trabajador" (Mario de la Cueva, 1969).
+                        </div>
+                    </div>
+
+                    <div class="ficha-tech">
+                        <h4>I.5, I.6 e I.8. Estructuras y Fines</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563; margin-bottom: 5px;"><strong>Fines:</strong> Equilibrar la relación de poder. Américo Plá Rodríguez distingue tres funciones: <i>Protectora</i> (mitigar asimetrías), <i>Ordenadora</i> (reglas estables), y <i>Pacificadora</i> (canalizar el conflicto).</p>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;"><strong>Ámbitos:</strong> El derecho laboral se bifurca en <i>Individual</i> (relación singular del trabajador) y <i>Colectivo</i> (asociaciones, sindicatos, huelga y negociación).</p>
+                    </div>
+
+                    <div class="ficha-tech red-top">
+                        <h4>I.7 e I.9. Sujetos y Autonomía</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563;"><strong>Sujetos (Art. 2 LGT):</strong> El <i>Patrono</i> (proveedor de labor), el <i>Trabajador</i> (empleado u obrero), y el <i>Estado</i> (legislador, fiscalizador y juzgador, Art. 50 CPE).</p>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563; margin-top: 4px;"><strong>Autonomía:</strong> Independencia del derecho civil y comercial, consagrando reglas propias e inviolables (Art. 4 LGT: Irrenunciabilidad de derechos).</p>
+                    </div>
+                </div>
+
+                <div class="trigger-questions-box">
+                    <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad I (Verbatim)</h4>
+                    <div class="trigger-questions-grid">
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿Si el derecho laboral protege al trabajador dependiente, ¿quién protege al trabajador autónomo que también puede estar en situación de vulnerabilidad?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿La distinción entre empleado y obrero que hace la Ley General del Trabajo de 1942 sigue teniendo sentido en el mercado laboral actual?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿Si una persona trabaja exclusivamente para un solo cliente, sin horario fijo pero con dependencia económica total, ¿estamos frente a trabajo dependiente o autónomo?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿Pueden existir relaciones laborales donde el Estado sea a la vez empleador, legislador y juzgador, sin que eso genere un conflicto de intereses?</span></div>
+                        <div class="trigger-item wide"><i class="fa-solid fa-circle-question"></i><span>¿La función protectora del derecho laboral tiene límites, o debe proteger al trabajador en todos los casos sin excepción?</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad I</span><span>Página 03</span></div>
+        </div>
+
+        <!-- LÁMINA 4: UNIDAD II - EVOLUCIÓN HISTÓRICA EN BOLIVIA -->
+        <div class="slide" id="slide4">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">II. FORMACIÓN HISTÓRICA DEL DERECHO LABORAL EN BOLIVIA</span>
+                    <span class="breadcrumb">II.1. Trabajo Indígena, Servidumbre y Pongueaje / II.2. Minería, Movimiento Obrero / II.3. Primeras Normas Laborales</span>
+                </div>
+                <i class="fa-solid fa-landmark"></i>
+            </div>
+            <div class="content">
+                <svg class="svg-canvas">
+                    <line x1="200" y1="280" x2="1080" y2="280" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5,5" />
+                </svg>
+
+                <div style="display: flex; gap: 20px; z-index: 10;">
+                    <div class="ficha-tech navy-top" style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                            <span style="background: var(--gold); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">1</span>
+                            <h4 style="margin: 0; border: none; padding: 0;">II.1. Servidumbre y Dominación</h4>
+                        </div>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;">La mita minera colonial fue explotación forzada. En la república sobrevivió el **pongueaje** (servicios personales gratuitos del indígena al hacendado para usar su parcela) y el colonato agrario, abolidos formalmente en 1952.</p>
+                    </div>
+
+                    <div class="ficha-tech navy-top" style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                            <span style="background: var(--gold); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">2</span>
+                            <h4 style="margin: 0; border: none; padding: 0;">II.2. Minería y Sindicatos</h4>
+                        </div>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;">Las brutales condiciones de trabajo impuestas por los "barones del estaño" forjaron la conciencia obrera. Hitos como la Masacre de Uncía (1923). Fundación de la FSTMB (1944) y de la COB (1952).</p>
+                    </div>
+
+                    <div class="ficha-tech navy-top" style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                            <span style="background: var(--gold); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">3</span>
+                            <h4 style="margin: 0; border: none; padding: 0;">II.3. Régimen Constitucional</h4>
+                        </div>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;">Primeras disposiciones sobre accidentes (década de 1920). La **Constitución de 1938 de Germán Busch** marcó la consagración del "Régimen Social", incorporando la jornada de 8 horas y el descanso dominical.</p>
+                    </div>
+                </div>
+
+                <div class="verbatim-panel">
+                    <span class="verbatim-label">CONTEXTO CONSTITUCIONAL BOLIVIANO</span>
+                    <p class="verbatim-quote">"El derecho laboral en Bolivia no nació de concesiones estatales espontáneas; fue la expresión resultante de sangrientas luchas mineras e indígenas contra el régimen terrateniente-oligárquico."</p>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad II</span><span>Página 04</span></div>
+        </div>
+
+        <!-- LÁMINA 5: UNIDAD II - DESARROLLO DE LA LEY Y LA TRANSICIÓN -->
+        <div class="slide" id="slide5">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">II. FORMACIÓN HISTÓRICA DEL DERECHO LABORAL EN BOLIVIA</span>
+                    <span class="breadcrumb">II.4. Ley General del Trabajo de 1942 / II.5. Reglamento DR 224 / II.6. Revolución de 1952 / II.7. Transición</span>
+                </div>
+                <i class="fa-solid fa-scroll"></i>
+            </div>
+            <div class="content">
+                <div class="ecosystem-3col">
+                    <div class="ficha-tech navy-top">
+                        <h4>II.4 e II.5. La Ley y su Reglamento</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563;">La LGT de 8 de diciembre de 1942 elevó a rango de ley el DS de Germán Busch de 1939. Su histórico Reglamento (DR 224 de 23 de agosto de 1943) normó los pormenores operativos del texto tuitivo. Su exclusión original más conflictiva:</p>
+                        <div style="font-size: 11px; background: var(--pearl); padding: 4px; border-left: 2px solid var(--gold); border-radius: 4px; font-style: italic;">
+                            "Art. 1 LGT: ...con excepción del trabajo agrícola, que será objeto de disposición especial."
+                        </div>
+                    </div>
+
+                    <div class="ficha-tech">
+                        <h4>II.6. Revolución de 1952</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563;">Estructuró profundas transformaciones sociales:</p>
+                        <ul style="font-size: 10.5px; padding-left: 12px; margin: 0;">
+                            <li><strong>Nacionalización de Minas (1952):</strong> Creación de COMIBOL y traspaso de poder al Estado.</li>
+                            <li><strong>Reforma Agraria (1953):</strong> Abolición formal y de raíz del pongueaje colonial.</li>
+                            <li><strong>Voto Universal:</strong> Inserción política de clases excluidas.</li>
+                        </ul>
+                    </div>
+
+                    <div class="ficha-tech red-top">
+                        <h4>II.7 e II.8. Flexibilización y CPE 2009</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563;">El **DS 21060 de 21 de agosto de 1985** impuso la "libre contratación" neoliberal. La vigencia del **DS 28699 de 2006** restauró la estabilidad laboral absoluta, consolidada en el blindaje de derechos de la **CPE de 2009** (Art. 48.IV: Imprescriptibilidad e irrenunciabilidad de derechos).</p>
+                    </div>
+                </div>
+
+                <div class="trigger-questions-box">
+                    <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad II (Verbatim)</h4>
+                    <div class="trigger-questions-grid">
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿Por qué la Ley General del Trabajo de 1942 excluyó al trabajo agrícola de su ámbito de protección y qué consecuencias tuvo esa exclusión?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>El Decreto Supremo N° 21060 de 1985 flexibilizó la relación laboral en Bolivia. ¿Fue una medida necesaria para estabilizar la economía o fue un retroceso en materia de derechos laborales?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿Es posible que una ley de 1942 siga regulando adecuadamente las relaciones laborales de hoy, o Bolivia necesita un nuevo código del trabajo?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿Qué papel jugó el movimiento sindical minero en la construcción de los derechos laborales en Bolivia y cómo ha cambiado ese papel con el declive de la minería estatal?</span></div>
+                        <div class="trigger-item wide"><i class="fa-solid fa-circle-question"></i><span>¿Si la Constitución de 2009 prohíbe el despido injustificado, ¿por qué siguen existiendo despidos injustificados en la práctica?</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad II</span><span>Página 05</span></div>
+        </div>
+
+        <!-- LÁMINA 6: UNIDAD III - FUENTES DEL DERECHO LABORAL -->
+        <div class="slide" id="slide6">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">III. FUENTES DEL DERECHO LABORAL BOLIVIANO</span>
+                    <span class="breadcrumb">III.1. Constitución / III.2. Tratados Internacionales / III.3. Convenios OIT / III.4. Ley General / III.5. Normativa Administrativa</span>
+                </div>
+                <i class="fa-solid fa-book"></i>
+            </div>
+            <div class="content">
+                <svg class="svg-canvas">
+                    <line x1="380" y1="230" x2="640" y2="120" stroke="var(--gold)" stroke-width="2" />
+                    <line x1="900" y1="230" x2="640" y2="120" stroke="var(--gold)" stroke-width="2" />
+                    <line x1="220" y1="420" x2="380" y2="230" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3,3" />
+                    <line x1="500" y1="420" x2="380" y2="230" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3,3" />
+                    <line x1="780" y1="420" x2="900" y2="230" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3,3" />
+                    <line x1="1060" y1="420" x2="900" y2="230" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3,3" />
+                </svg>
+
+                <div style="display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+                    <div style="display: flex; justify-content: center; z-index: 10;">
+                        <div class="central-hub-circle" style="width: 220px; height: 220px; background: var(--navy); border-color: var(--gold);">
+                            <i class="fa-solid fa-gavel"></i>
+                            <h2>III.1. CPE 2009</h2>
+                            <p>Norma Suprema del ordenamiento laboral (Sección III, Arts. 46-55). Aplicación directa y preferente.</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-around; z-index: 10; gap: 15px;">
+                        <div class="node-card" style="padding: 10px 15px; border-radius: 8px;">
+                            <i class="fa-solid fa-globe" style="font-size: 20px;"></i>
+                            <h3 style="font-size: 14px; margin: 0 0 4px 0;">III.2. Bloque</h3>
+                            <p style="font-size: 11.5px; line-height: 1.3;"><strong>Art. 256 CPE:</strong> Tratados de DDHH con cláusulas más favorables se aplican con carácter de preferencia normativa.</p>
+                        </div>
+
+                        <div class="node-card" style="padding: 10px 15px; border-radius: 8px;">
+                            <i class="fa-solid fa-building-columns" style="font-size: 20px;"></i>
+                            <h3 style="font-size: 14px; margin: 0 0 4px 0;">III.3. Convenios OIT</h3>
+                            <p style="font-size: 11.5px; line-height: 1.3;">Estándares internacionales ratificados como ley (Convenios 87, 98, 100, 111, 138 de la OIT).</p>
+                        </div>
+
+                        <div class="node-card" style="padding: 10px 15px; border-radius: 8px;">
+                            <i class="fa-solid fa-file-invoice-dollar" style="font-size: 20px;"></i>
+                            <h3 style="font-size: 14px; margin: 0 0 4px 0;">III.4. LGT y Reglamento</h3>
+                            <p style="font-size: 11.5px; line-height: 1.3;">Base legal tuitiva. Se integra y complementa con leyes tuitivas modificatorias (Ley de 2 de noviembre de 1944).</p>
+                        </div>
+
+                        <div class="node-card" style="padding: 10px 15px; border-radius: 8px;">
+                            <i class="fa-solid fa-folder-open" style="font-size: 20px;"></i>
+                            <h3 style="font-size: 14px; margin: 0 0 4px 0;">III.5. Normativa Admin.</h3>
+                            <p style="font-size: 11.5px; line-height: 1.3;">DS 28699 (estabilidad), DS 110 (finiquitos), resoluciones del Ministerio que norman incrementos y el salario mínimo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad III</span><span>Página 06</span></div>
+        </div>
+
+        <!-- LÁMINA 7: UNIDAD III - FUENTES CONTRACTUALES Y JERARQUÍA -->
+        <div class="slide" id="slide7">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">III. FUENTES DEL DERECHO LABORAL BOLIVIANO</span>
+                    <span class="breadcrumb">III.6. Contratos / III.7. Reglamento Interno / III.8. Costumbre / III.9 y III.10. Jurisprudencia / III.11. Jerarquía</span>
+                </div>
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="content">
+                <div class="ecosystem-3col">
+                    <div class="ficha-tech navy-top">
+                        <h4>III.6, III.7 y III.8. Práctica Autónoma</h4>
+                        <ul style="font-size: 11px; padding-left: 12px; margin: 0;">
+                            <li><strong>Contratos:</strong> Reguladores individuales que se limitan a no reducir mínimos (Art. 23 LGT: Carácter expansivo de convenios colectivos).</li>
+                            <li><strong>Reglamento Interno:</strong> Organización técnica y de disciplina aprobada ministerialmente (DR LGT Arts. 135-139).</li>
+                            <li><strong>Costumbre:</strong> Práctica constante reiterada, generadora de derechos adquiridos si beneficia al trabajador.</li>
+                        </ul>
+                    </div>
+
+                    <div class="ficha-tech">
+                        <h4>III.9 y III.10. Bloque Jurisprudencial</h4>
+                        <ul style="font-size: 11px; padding-left: 12px; margin: 0;">
+                            <li><strong>Sala Social TSJ:</strong> Emite doctrina legal unificadora de carácter de referente obligatorio resolviendo recursos de casación.</li>
+                            <li><strong>TCP:</strong> Define el contenido de los derechos constitucionales. Sus sentencias de amparo tienen carácter de imperio vinculante.</li>
+                        </ul>
+                    </div>
+
+                    <div class="ficha-tech red-top">
+                        <h4>III.11. Dinámica y Jerarquía de Fuentes</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563;">La rígida pirámide jerárquica cede ante el **Principio de la Norma más Favorable**. La fuente jerárquicamente inferior (ej. convenio colectivo) desplaza a la superior (ej. ley) si prevé mejores condiciones para el trabajador.</p>
+                    </div>
+                </div>
+
+                <div class="trigger-questions-box">
+                    <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad III (Verbatim)</h4>
+                    <div class="trigger-questions-grid" style="grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                        <div class="trigger-item" style="font-size: 11px;"><i class="fa-solid fa-circle-question"></i><span>¿Si un convenio de la OIT ratificado por Bolivia establece condiciones más favorables que la propia Constitución, ¿prevalece el convenio o la Constitución?</span></div>
+                        <div class="trigger-item" style="font-size: 11px;"><i class="fa-solid fa-circle-question"></i><span>¿Puede una costumbre laboral crear un derecho que después el empleador no pueda eliminar ni siquiera con el acuerdo del trabajador?</span></div>
+                        <div class="trigger-item" style="font-size: 11px;"><i class="fa-solid fa-circle-question"></i><span>Un decreto supremo contradice un artículo de la Ley General del Trabajo. ¿Cuál prevalece en la práctica y por qué?</span></div>
+                        <div class="trigger-item" style="font-size: 11px;"><i class="fa-solid fa-circle-question"></i><span>¿Los jueces laborales bolivianos utilizan efectivamente la jurisprudencia del Tribunal Supremo o tienden a resolver según su propio criterio?</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad III</span><span>Página 07</span></div>
+        </div>
+
+        <!-- LÁMINA 8: UNIDAD IV - PRINCIPIOS CONSTITUCIONALES -->
+        <div class="slide" id="slide8">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">IV. PRINCIPIOS DEL DERECHO LABORAL Y MARCO CONSTITUCIONAL</span>
+                    <span class="breadcrumb">IV.1. Principio Protector (Norma más Favorable / Condición más Beneficiosa / In Dubio Pro Operario)</span>
+                </div>
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="content">
+                <svg class="svg-canvas">
+                    <line x1="280" y1="180" x2="1000" y2="180" stroke="var(--gold)" stroke-width="2" />
+                    <line x1="280" y1="180" x2="280" y2="240" stroke="var(--gold)" stroke-width="2" />
+                    <line x1="640" y1="180" x2="640" y2="240" stroke="var(--gold)" stroke-width="2" />
+                    <line x1="1000" y1="180" x2="1000" y2="240" stroke="var(--gold)" stroke-width="2" />
+                </svg>
+
+                <div class="ecosystem-3col" style="margin-top: 10px;">
+                    <div class="ficha-tech navy-top" style="grid-column: span 3; text-align: center; padding: 10px;">
+                        <h3 style="font-family: 'Cinzel'; color: var(--navy); margin: 0; font-size: 15px;"><i class="fa-solid fa-gavel" style="color: var(--gold); margin-right: 8px;"></i> IV.1. El Principio Protector — Compensación de Asimetría</h3>
+                    </div>
+                    <div class="node-card" style="margin-top: 20px; padding: 12px 18px;">
+                        <i class="fa-solid fa-award" style="font-size: 20px;"></i>
+                        <h3 style="font-size: 14px;">IV.1.1. Norma Más Favorable</h3>
+                        <p style="font-size: 12px;">Frente a conflicto normativo o de fuentes, se aplica la norma más favorable al trabajador, desplazando las jerarquías formales clásicas (Art. 48.II CPE).</p>
+                    </div>
+                    <div class="node-card" style="margin-top: 20px; padding: 12px 18px;">
+                        <i class="fa-solid fa-clock-rotate-left" style="font-size: 20px;"></i>
+                        <h3 style="font-size: 14px;">IV.1.2. Condición Más Beneficiosa</h3>
+                        <p style="font-size: 12px;">Una nueva norma o modificación reglamentaria no puede alterar ni extinguir de manera regresiva las mejores condiciones que el trabajador ya había consolidado.</p>
+                    </div>
+                    <div class="node-card" style="margin-top: 20px; padding: 12px 18px;">
+                        <i class="fa-solid fa-magnifying-glass" style="font-size: 20px;"></i>
+                        <h3 style="font-size: 14px;">IV.1.3. In Dubio Pro Operario</h3>
+                        <p style="font-size: 12px;">Cuando una norma única admita más de una interpretación, el operador o juzgador debe inclinarse de manera estricta por la de mayor tutela (Art. 48.II CPE).</p>
+                    </div>
+                </div>
+
+                <div class="verbatim-panel">
+                    <span class="verbatim-label">CONSTITUCIÓN POLÍTICA DEL ESTADO (ARTÍCULO 48, PARÁGRAFO II)</span>
+                    <p class="verbatim-quote">"Las normas laborales se interpretarán y aplicarán bajo los principios de protección de las trabajadoras y de los trabajadores como principal fuerza productiva de la sociedad; de primacía de la relación laboral; de continuidad y estabilidad laboral; de no discriminación y de inversión de la carga de la prueba a favor de la trabajadora y del trabajador."</p>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad IV</span><span>Página 08</span></div>
+        </div>
+
+        <!-- LÁMINA 9: UNIDAD IV - CONTINUIDAD, REALIDAD E IRRENUNCIABILIDAD -->
+        <div class="slide" id="slide9">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">IV. PRINCIPIOS DEL DERECHO LABORAL Y MARCO CONSTITUCIONAL</span>
+                    <span class="breadcrumb">IV.2. Irrenunciabilidad / IV.3. Continuidad / IV.4. Primacía de la Realidad / IV.5 a IV.7. No Discriminación, Buena Fe, Carga Probatoria</span>
+                </div>
+                <i class="fa-solid fa-gavel"></i>
+            </div>
+            <div class="content">
+                <div class="ecosystem-3col">
+                    <div class="ficha-tech navy-top">
+                        <h4>IV.2. Irrenunciabilidad de Derechos</h4>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;">Nulidad absoluta de pleno derecho de convenios desfavorables:</p>
+                        <div style="font-size: 11px; background: var(--pearl); padding: 5px; border-left: 2px solid var(--navy); border-radius: 4px; font-style: italic;">
+                            "Art. 4 LGT y Art. 48.III CPE: Los derechos y beneficios reconocidos en favor de las trabajadoras y los trabajadores no pueden renunciarse, y son nulas las convenciones contrarias o que tiendan a burlar sus efectos."
+                        </div>
+                    </div>
+
+                    <div class="ficha-tech">
+                        <h4>IV.3. Continuidad e IV.4. Primacía</h4>
+                        <ul style="font-size: 11px; padding-left: 12px; margin: 0;">
+                            <li><strong>Continuidad:</strong> Presunción de que el contrato es indefinido. El despido es excepcional y restrictivo (Art. 49.III CPE).</li>
+                            <li><strong>Primacía de la Realidad:</strong> En caso de discordancia formal o contractual (ej: consultorías simuladas), prevalecen los hechos fácticos de dependencia y horario (DS 28699 Art. 5).</li>
+                        </ul>
+                    </div>
+
+                    <div class="ficha-tech red-top">
+                        <h4>IV.5 a IV.7. Garantías Procesales</h4>
+                        <ul style="font-size: 11px; padding-left: 12px; margin: 0;">
+                            <li><strong>No Discriminación:</strong> Art. 48.V CPE (mismo valor, misma remuneración). Protección maternal integral (Art. 48.VI CPE).</li>
+                            <li><strong>Buena Fe:</strong> Lealtad recíproca.</li>
+                            <li><strong>Inversión de la Carga de la Prueba:</strong> Corresponde al empleador concentrar la obligación procesal de desvirtuar afirmaciones.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="verbatim-panel">
+                    <span class="verbatim-label">DECRETO SUPREMO N° 28699 (ARTÍCULO 5 — VERBATIM)</span>
+                    <p class="verbatim-quote">"En caso de existir discordancia entre los hechos verificados y los documentos o contratos, se otorgará preferencia a los hechos sobre las formas o apariencias con que se pretenda encubrir la relación laboral."</p>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad IV</span><span>Página 09</span></div>
+        </div>
+
+        <!-- LÁMINA 10: UNIDAD IV - DERECHOS FUNDAMENTALES Y DEBATE -->
+        <div class="slide" id="slide10">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">IV. PRINCIPIOS DEL DERECHO LABORAL Y MARCO CONSTITUCIONAL</span>
+                    <span class="breadcrumb">IV.8. Derechos Fundamentales (IV.8.1 a IV.8.6) / IV.9. Protección vs. Seguridad Jurídica</span>
+                </div>
+                <i class="fa-solid fa-scale-unbalanced-flip"></i>
+            </div>
+            <div class="content">
+                <div class="ecosystem-2col">
+                    <div class="ficha-tech navy-top">
+                        <h4>IV.8. Garantías Laborales de Rango Constitucional</h4>
+                        <ul style="font-size: 11px; padding-left: 12px; margin: 0;">
+                            <li><strong>IV.8.1. Trabajo Digno:</strong> Art. 46.I.1 (Sin explotación ni coacción).</li>
+                            <li><strong>IV.8.2. Fuente Laboral Estable:</strong> Art. 46.I.2 (Tutela permanente).</li>
+                            <li><strong>IV.8.3. Remuneración Justa:</strong> Art. 46.I.1 (Sustento familiar).</li>
+                            <li><strong>IV.8.4. Tutela ante Despido:</strong> Art. 49.III (Evita arbitrariedades).</li>
+                            <li><strong>IV.8.5. Imprescriptibilidad:</strong> Art. 48.IV (Los derechos no mueren por el tiempo).</li>
+                            <li><strong>IV.8.6. Organización Sindical:</strong> Art. 51 (Fuero e inmunidad laboral).</li>
+                        </ul>
+                    </div>
+
+                    <div class="ficha-tech">
+                        <h4>IV.9. Tensión: Protección vs. Seguridad Jurídica</h4>
+                        <p style="font-size: 11px; line-height: 1.4; color: #4B5563;">El eterno debate doctrinario: ¿La rigidez excesiva del sistema protector y de inamovilidad desincentiva la creación de empleo formal, fomentando la informalidad fáctica del mercado? <br><br><strong>Flexibilización (DS 21060):</strong> Frente a la tutela extrema de la **Constitución de 2009**, se analizan los efectos de ambos modelos económicos en Bolivia.</p>
+                    </div>
+                </div>
+
+                <div class="trigger-questions-box">
+                    <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad IV (Verbatim)</h4>
+                    <div class="trigger-questions-grid">
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿Si los derechos laborales son imprescriptibles según la Constitución, ¿un trabajador podría reclamar vacaciones no gozadas de hace veinte años?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿El principio de inversión de la carga probatoria es justo para el empleador, o le impone una obligación desproporcionada?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>Si un trabajador firma un finiquito donde declara haber recibido todos sus beneficios sociales pero en realidad no los recibió, ¿puede impugnar ese finiquito invocando la irrenunciabilidad?</span></div>
+                        <div class="trigger-item"><i class="fa-solid fa-circle-question"></i><span>¿Es posible que el principio protector se use de manera abusiva por parte de trabajadores que actúan de mala fe?</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad IV</span><span>Página 10</span></div>
+        </div>
+
+        <!-- LÁMINA 11: UNIDAD V - RELACIÓN LABORAL Y CONTRATOS -->
+        <div class="slide" id="slide11">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">V. LA RELACIÓN LABORAL Y EL CONTRATO DE TRABAJO</span>
+                    <span class="breadcrumb">V.1. Concepto / V.2. Elementos / V.3. Subordinación / V.4 a V.6. Relación vs. Prestación, Fraude, Presunción / V.7 a V.16. Contrato</span>
+                </div>
+                <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <div class="content">
+                <svg class="svg-canvas">
+                    <polygon points="640,65 500,225 780,225" fill="none" stroke="var(--gold)" stroke-width="2" />
+                </svg>
+
+                <div class="central-hub-layout">
+                    <div class="node-card" style="padding: 10px 15px;">
+                        <i class="fa-solid fa-user-check" style="font-size: 20px;"></i>
+                        <h3 style="font-size: 13.5px;">1. Prestación Personal</h3>
+                        <p style="font-size: 11px;">Realización directa física o intelectual no delegable por el sujeto contratado. El trabajo no es cedible.</p>
+                    </div>
+                    <div class="central-hub-circle" style="width: 180px; height: 180px;">
+                        <i class="fa-solid fa-server" style="font-size: 26px;"></i>
+                        <h2 style="font-size: 14px;">ELEMENTOS</h2>
+                        <p style="font-size: 9px; margin-top: 4px;">Subordinación, Ajenidad y Remuneración como características acumulativas.</p>
+                    </div>
+                    <div class="node-card" style="padding: 10px 15px;">
+                        <i class="fa-solid fa-money-bill-1-wave" style="font-size: 20px;"></i>
+                        <h3 style="font-size: 13.5px;">2. Remuneración</h3>
+                        <p style="font-size: 11px;">Pago regular como contraprestación por la actividad por cuenta ajena en cualquiera de sus formas.</p>
+                    </div>
+                </div>
+
+                <div class="ecosystem-2col">
+                    <div class="ficha-tech navy-top" style="padding: 12px 18px;">
+                        <h4>V.3. Subordinación & V.4 a V.6. Presunción y Fraude</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563; margin: 0;"><strong>Subordinación:</strong> Poder de dirección (jurídica, técnica, económica y disciplinaria). <br><strong>Fraude Civil:</strong> Contratos civiles de servicios o consultorías simuladas que encubren laboralidad son nulas de pleno derecho. **Presunción de laboralidad** (DS 28699 Art. 3).</p>
+                    </div>
+                    <div class="ficha-tech" style="padding: 12px 18px;">
+                        <h4>V.7 a V.16. El Contrato de Trabajo y Periodo de Prueba</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563; margin: 0;">Puede ser verbal o escrito (Art. 6 LGT). La falta de contrato escrito no priva de derechos (Art. 8). Tipos: Indefinido, Plazo Fijo, Obra o Eventual. <br><strong>Periodo de Prueba:</strong> 3 meses sin desahucio (Art. 13 LGT). Si la relación continúa, el tiempo de prueba es computable (Ley de 2 de noviembre de 1944).</p>
+                    </div>
+                </div>
+
+                <div class="trigger-questions-box" style="padding: 10px 15px;">
+                    <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad V (Verbatim)</h4>
+                    <div class="trigger-questions-grid" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>Un chofer de taxi trabaja con el vehículo de otra persona, entrega un porcentaje de la recaudación diaria al dueño del taxi y el resto se lo queda. ¿Existe relación laboral?</span></div>
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>Una empresa contrata sucesivamente a un trabajador con cinco contratos a plazo fijo de tres meses cada uno para la misma función. ¿Qué tipo de relación laboral existe en realidad?</span></div>
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>Si una relación laboral existe aunque no haya contrato escrito, ¿para qué sirve entonces el contrato?</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad V</span><span>Página 11</span></div>
+        </div>
+
+        <!-- LÁMINA 12: UNIDAD VI - JORNADA, DESCANSOS Y EXTRAORDINARIO -->
+        <div class="slide" id="slide12">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">VI. JORNADA DE TRABAJO, DESCANSOS Y TRABAJO EXTRAORDINARIO</span>
+                    <span class="breadcrumb">VI.1. Jornada Efectiva / VI.2. Jornada Nocturna / VI.3. Horas Extraordinarias / VI.4 a VI.7. Descanso Dominical y Feriados</span>
+                </div>
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="content">
+                <div class="ecosystem-3col">
+                    <div class="ficha-tech navy-top">
+                        <h4>VI.1. Jornada Efectiva</h4>
+                        <p style="font-size: 11.5px; line-height: 1.4; color: #4B5563; margin-bottom: 5px;">Tiempo en que el trabajador se encuentra a disposición exclusiva de su empleador.</p>
+                        <div style="font-size: 10.5px; background: var(--pearl); padding: 5px; border-left: 2px solid var(--navy); border-radius: 4px;">
+                            <strong>Art. 46 LGT:</strong> Máximo diurno de 8 horas diarias y 48 semanales.
+                        </div>
+                    </div>
+
+                    <div class="ficha-tech">
+                        <h4>VI.2 y VI.3. Nocturnidad y Extras</h4>
+                        <ul style="font-size: 11px; padding-left: 12px; margin: 0;">
+                            <li><strong>Nocturna:</strong> Máximo de 7 horas diarias (entre 20:00 y 06:00). Mayor desgaste biológico.</li>
+                            <li><strong>Horas Extraordinarias:</strong> Pago con recargo de **100%** (Art. 50 DR LGT). Límite legal estricto de 2 horas por día.</li>
+                        </ul>
+                    </div>
+
+                    <div class="ficha-tech red-top">
+                        <h4>VI.4 a VI.7. Descanso y Dominical</h4>
+                        <p style="font-size: 11px; line-height: 1.35; color: #4B5563; margin: 0;">Domingos y feriados son inhábiles (Art. 41). El trabajo en días feriados se liquida con **recargo del 100% (triple pago)**. <br><strong>Salario Dominical (DS 1 de mayo de 1954):</strong> Incentivo semanal para premiar la puntualidad laboral.</p>
+                    </div>
+                </div>
+
+                <div class="trigger-questions-box">
+                    <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad VI (Verbatim)</h4>
+                    <div class="trigger-questions-grid" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿Qué pasa si un trabajador se niega a trabajar horas extraordinarias y el empleador lo despide por esa negativa?</span></div>
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>Si una empresa nunca lleva control de asistencia y un trabajador demanda el pago de horas extras, ¿qué sucede en el juicio?</span></div>
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿El salario dominical es un derecho que beneficia al trabajador o una herramienta de control del empleador?</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad VI</span><span>Página 12</span></div>
+        </div>
+
+        <!-- LÁMINA 13: UNIDAD VII - SALARIO Y BENEFICIOS -->
+        <div class="slide" id="slide13">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">VII. SALARIO Y REMUNERACIONES</span>
+                    <span class="breadcrumb">VII.1 y VII.2. Salario Mínimo / VII.3 y VII.4. Descuentos / VII.5 a VII.11. Regímenes y Beneficios Salariales Especiales</span>
+                </div>
+                <i class="fa-solid fa-coins"></i>
+            </div>
+            <div class="content">
+                <div class="fichas-container" style="display: flex; gap: 15px; flex-direction: column;">
+                    <div class="ficha-tech navy-top" style="padding: 10px 20px;">
+                        <h4 style="margin: 0 0 4px 0; font-size: 13px;">VII.1, VII.2 y VII.4. Concepto de Salario y Descuentos Prohibidos</h4>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563; margin: 0;"><strong>Art. 52 DR:</strong> Compensación total en dinero. El Salario Mínimo Nacional es de orden público obligatorio. El **Art. 54 DR** prohíbe retenciones unilaterales, procediendo solo descuentos de ley (seguridad social, tributarios, judiciales u órdenes sindicales).</p>
+                    </div>
+
+                    <div class="ficha-tech" style="padding: 10px 20px;">
+                        <h4 style="margin: 0 0 4px 0; font-size: 13px;">VII.5 y VII.6. Bono de Antigüedad y Prima Anual</h4>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563; margin: 0;"><strong>Bono de Antigüedad (DS 21060):</strong> Escala que asciende de 5% al 50% según años de antigüedad, calculado sobre una base de **3 salarios mínimos nacionales**. <br><strong>Prima Anual (Art. 57 LGT):</strong> Participación obligatoria de utilidades a fin de año para empresas con ganancias (mínimo 1 sueldo).</p>
+                    </div>
+
+                    <div class="ficha-tech red-top" style="padding: 10px 20px;">
+                        <h4 style="margin: 0 0 4px 0; font-size: 13px;">VII.7 a VII.11. Aguinaldos de Navidad y Mora Salarial</h4>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563; margin: 0;"><strong>Aguinaldo (DS 18 de diciembre de 1944):</strong> Un mes de salario obligatorio pagado hasta el 20 de diciembre. Segundo aguinaldo ("Esfuerzo por Bolivia", DS 1802) condicionado a un crecimiento de PIB > 4.5%. <br><strong>Mora en Beneficios (DS 110):</strong> El retraso de beneficios devenga una **multa del 30%** indexada a UFV.</p>
+                    </div>
+                </div>
+
+                <div class="trigger-questions-box" style="padding: 10px 15px;">
+                    <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad VII (Verbatim)</h4>
+                    <div class="trigger-questions-grid" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿Es justo que el bono de antigüedad se calcule sobre el salario mínimo y no sobre el salario real del trabajador?</span></div>
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>Si una empresa no obtiene utilidades, ¿los trabajadores pierden todo derecho a la prima o existe alguna excepción?</span></div>
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿El segundo aguinaldo creado en 2013 genera un derecho permanente o depende cada año del crecimiento del PIB?</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad VII</span><span>Página 13</span></div>
+        </div>
+
+        <!-- LÁMINA 14: UNIDAD VIII - VACACIONES, LICENCIAS E INAMOVILIDAD -->
+        <div class="slide" id="slide14">
+            <div class="header">
+                <div class="title-block">
+                    <span class="main-title">VIII. VACACIONES, LICENCIAS E INAMOVILIDAD LABORAL</span>
+                    <span class="breadcrumb">VIII.1 a VIII.3. Régimen de Vacaciones / VIII.4 a VIII.7. Licencias Especiales e Inamovilidad</span>
+                </div>
+                <i class="fa-solid fa-umbrella-beach"></i>
+            </div>
+            <div class="content">
+                <svg class="svg-canvas">
+                    <line x1="150" y1="280" x2="1130" y2="280" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5,5" />
+                </svg>
+
+                <div style="display: flex; gap: 20px; z-index: 10;">
+                    <div class="ficha-tech navy-top" style="flex: 1;">
+                        <h4 style="margin: 0; border: none; padding-bottom: 5px;">VIII.1 a VIII.3. Escala Vacacional (Art. 44 LGT)</h4>
+                        <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563; margin-top: 5px;">Carácter anual, pagado e irrenunciable (DS 1 de mayo de 1954):</p>
+                        <ul style="font-size: 11.5px; padding-left: 15px;">
+                            <li><strong>1 a 5 años:</strong> 15 días hábiles.</li>
+                            <li><strong>5 a 10 años:</strong> 20 días hábiles.</li>
+                            <li><strong>10 años adelante:</strong> 30 días hábiles.</li>
+                        </ul>
+                        <p style="font-size: 11px; color: #546E7A; margin-top: 5px;"><strong>Compensación:</strong> Procede únicamente por rescisión (pago de duodécimas).</p>
+                    </div>
+
+                    <div class="ficha-tech green-top" style="flex: 1;">
+                        <h4 style="margin: 0; border: none; padding-bottom: 5px;">VIII.4 y VIII.5. Licencias Especiales</h4>
+                        <p style="font-size: 12px; line-height: 1.4; color: #4B5563; margin-top: 5px;">Ausencias laborales amparadas y pagadas:</p>
+                        <ul style="font-size: 11.5px; padding-left: 15px;">
+                            <li><strong>Maternidad (Ley 975):</strong> Periodo prenatal y postnatal con inamovilidad y subsidios de ley.</li>
+                            <li><strong>Paternidad:</strong> Descanso laboral pagado tras el alumbramiento.</li>
+                        </ul>
+                    </div>
+
+                    <div class="ficha-tech red-top" style="flex: 1;">
+                        <h4 style="margin: 0; border: none; padding-bottom: 5px;">VIII.6 y VIII.7. Inamovilidad Laboral</h4>
+                        <p style="font-size: 12px; line-height: 1.4; color: #4B5563; margin-top: 5px;">Protección reforzada contra el despido:</p>
+                        <ul style="font-size: 11.5px; padding-left: 15px;">
+                            <li><strong>Progenitores (Art. 48.VI CPE):</strong> Inamovilidad de la madre y el padre hasta que el menor cumple 1 año.</li>
+                            <li><strong>Discapacidad (Ley 223):</strong> Amparo a trabajadores con discapacidad, padres o tutores. Despido requiere previa causal del Ministerio.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="trigger-questions-box">
+                    <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad VIII (Verbatim)</h4>
+                    <div class="trigger-questions-grid" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿Puede un empleador programar las vacaciones del trabajador sin su consentimiento?</span></div>
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>Si un padre progenitor goza de inamovilidad laboral, ¿significa que no puede ser despedido bajo ninguna circunstancia, ni siquiera por robo comprobado?</span></div>
+                        <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿La inamovilidad laboral protege efectivamente al trabajador o genera incentivos perversos?</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer"><span>Módulo I - Unidad VIII</span><span>Página 14</span></div>
+        </div>
+
+        <!-- LÁMINA 15: UNIDAD IX - ESTABILIDAD Y BENEFICIOS SOCIALES -->
+        <div class="slide">
+        <div class="header">
+            <div class="title-block">
+                <span class="main-title">IX. ESTABILIDAD LABORAL, DESPIDO Y BENEFICIOS</span>
+                <span class="breadcrumb">IX.1 a IX.2. Estabilidad / IX.3 a IX.6. Tipos de Despido / IX.7 a IX.12. Beneficios, Quinquenio y Conminatorias</span>
+            </div>
+            <i class="fa-solid fa-briefcase"></i>
+        </div>
+        <div class="content">
+            <div class="ecosystem-3col" style="height: auto;">
+                <div class="ficha-tech navy-top">
+                    <h4>IX.1 y IX.2. Estabilidad Laboral</h4>
+                    <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;">En Bolivia rige un modelo de **estabilidad absoluta** consolidado en el **Art. 10 DS 28699**. Ante despido injustificado, la elección exclusiva de cobrar beneficios o exigir la **reincorporación** es del trabajador.</p>
+                </div>
+
+                <div class="ficha-tech red-top">
+                    <h4>IX.3 a IX.6. Causas de Despido (Art. 16 LGT)</h4>
+                    <p style="font-size: 11px; line-height: 1.3; color: #4B5563;">La lista taxativa (cerrada) para despidos sin pago de desahucio ni indemnización:</p>
+                    <ul style="font-size: 10.5px;">
+                        <li>Perjuicio intencional en instrumentos.</li>
+                        <li>Revelación de secretos industriales.</li>
+                        <li>Omisiones en seguridad industrial.</li>
+                        <li>Inasistencia injustificada > 6 días continuos.</li>
+                        <li>Robo o hurto comprobado.</li>
+                    </ul>
+                </div>
+
+                <div class="ficha-tech">
+                    <h4>IX.7 a IX.12. Liquidación y Quinquenio</h4>
+                    <ul style="font-size: 10.5px;">
+                        <li><strong>Desahucio:</strong> 3 meses de sueldo por falta de preaviso (Art. 12 LGT).</li>
+                        <li><strong>Indemnización:</strong> 1 sueldo por año de servicio continuo (Art. 19 LGT).</li>
+                        <li><strong>Quinquenio (DS 110):</strong> Pago acumulado opcional cada 5 años sin extinguir la relación.</li>
+                        <li><strong>Plazo de Pago:</strong> 15 días calendario, so pena de multa del 30% indexada a UFV.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="trigger-questions-box">
+                <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad IX (Verbatim)</h4>
+                <div class="trigger-questions-grid" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                    <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿Es razonable que un trabajador despedido injustificadamente pueda acumular años de salarios devengados mientras espera su reincorporación?</span></div>
+                    <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>Si el empleador ofrece pagar todos los beneficios sociales mejorados, ¿puede negarse a reincorporar al trabajador?</span></div>
+                    <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿El quinquenio protege al trabajador o en la práctica se usa para forzar renuncias cada cinco años?</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Módulo I - Unidad IX</span><span>Página 15</span></div>
+    </div>
+
+    <!-- LÁMINA 16: UNIDADES X Y XI - SEGURIDAD SOCIAL Y TELETRABAJO -->
+    <div class="slide" id="slide16">
+        <div class="header">
+            <div class="title-block">
+                <span class="main-title">X. SEGURIDAD SOCIAL & XI. TELETRABAJO</span>
+                <span class="breadcrumb">X.1 a X.7. Régimen Obligatorio y Pensiones / XI.1 a XI.5. Teletrabajo, Apps y Vacíos Legales</span>
+            </div>
+            <i class="fa-solid fa-shield-heart"></i>
+        </div>
+        <div class="content">
+            <div class="ecosystem-2col">
+                <div class="ficha-tech navy-top" style="padding: 15px;">
+                    <h4>UNIDAD X: Sistema de Seguridad Social</h4>
+                    <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;">Garantía fundamental consagrada en el **Art. 45 CPE**:</p>
+                    <ul style="font-size: 11px;">
+                        <li><strong>Corto Plazo:</strong> Enfermedad, maternidad y riesgos (Cajas de Salud).</li>
+                        <li><strong>Largo Plazo:</strong> Vejez, invalidez y muerte (Sistema de Pensiones, **Ley N° 65**).</li>
+                        <li><strong>Obligaciones:</strong> Afiliación imperativa y aportes patronales. La omisión genera responsabilidad directa del empleador.</li>
+                    </ul>
+                    <div class="trigger-questions-box" style="margin-top: 10px; padding: 10px;">
+                        <h4 style="font-size: 10.5px; margin: 0 0 5px 0;"><i class="fa-solid fa-comments"></i> Detonantes Unidad X</h4>
+                        <p style="margin: 0 0 3px 0; font-size: 10px;">¿Qué recurso tiene un trabajador que descubre que su empleador no lo afilió al seguro de salud ni aportó a su pensión?</p>
+                        <p style="margin: 0; font-size: 10px;">¿La responsabilidad del empleador por no afiliar al trabajador prescribe o es permanente?</p>
+                    </div>
+                </div>
+
+                <div class="ficha-tech" style="padding: 15px;">
+                    <h4>UNIDAD XI: Teletrabajo y Economía de Plataformas</h4>
+                    <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;"><strong>DS N° 3770 (2019):</strong> Primera regulación de teletrabajo. Deja vacíos en materia de costos de equipos, fiscalización de jornada y derecho a la desconexión.</p>
+                    <p style="font-size: 11.5px; line-height: 1.35; color: #4B5563;"><strong>Economía de Apps (Gig Economy):</strong> Simulación fáctica de la subordinación contractual mediante figuras civiles de "socios" independientes.</p>
+                    <div class="trigger-questions-box" style="margin-top: 10px; padding: 10px;">
+                        <h4 style="font-size: 10.5px; margin: 0 0 5px 0;"><i class="fa-solid fa-comments"></i> Detonantes Unidad XI</h4>
+                        <p style="margin: 0 0 3px 0; font-size: 10px;">¿El repartidor de una aplicación de delivery que trabaja exclusivamente para esa plataforma es un trabajador dependiente o independiente?</p>
+                        <p style="margin: 0; font-size: 10px;">¿Bolivia necesita una ley específica sobre teletrabajo o basta con aplicar las normas laborales generales?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Módulo I - Unidades X y XI</span><span>Página 16</span></div>
+    </div>
+
+    <!-- LÁMINA 17: UNIDAD XII - TUTELA DE DERECHOS LABORALES -->
+    <div class="slide" id="slide17">
+        <div class="header">
+            <div class="title-block">
+                <span class="main-title">XII. TUTELA DE DERECHOS LABORALES</span>
+                <span class="breadcrumb">XII.1 a XII.3. Vía Administrativa / XII.4 a XII.6. Vía Judicial y Casación / XII.7 a XII.9. Amparo Constitucional</span>
+            </div>
+            <i class="fa-solid fa-gavel"></i>
+        </div>
+        <div class="content">
+            <svg class="svg-canvas">
+                <line x1="150" y1="260" x2="1130" y2="260" stroke="var(--gold)" stroke-width="2" />
+                <polygon points="1130,260 1110,250 1110,270" fill="var(--gold)" />
+            </svg>
+
+            <div style="display: flex; gap: 20px; z-index: 10; height: 50%;">
+                <div class="ficha-tech navy-top" style="flex: 1; padding: 12px 18px;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                        <span style="background: var(--navy); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; border: 1px solid var(--gold);">A</span>
+                        <h4 style="margin: 0; border: none; padding: 0;">XII.1 a XII.3. Vía Administrativa</h4>
+                    </div>
+                    <p style="font-size: 11px; line-height: 1.35; color: #4B5563;">Rol del Ministerio de Trabajo. **Conminatoria de Reincorporación** (DS 28699, modificado por DS 495): mandato obligatorio de cumplimiento inmediato no suspendible por recursos ordinarios.</p>
+                </div>
+
+                <div class="ficha-tech navy-top" style="flex: 1; padding: 12px 18px;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                        <span style="background: var(--navy); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; border: 1px solid var(--gold);">B</span>
+                        <h4 style="margin: 0; border: none; padding: 0;">XII.4 a XII.6. Vía Judicial</h4>
+                    </div>
+                    <p style="font-size: 11px; line-height: 1.35; color: #4B5563;">Juzgados de Trabajo y Seguridad Social (**Código Procesal del Trabajo DL N° 16896**). Principio de gratuidad para el trabajador, oralidad e inmediación. Recurso de Casación ante la Sala Social del TSJ.</p>
+                </div>
+
+                <div class="ficha-tech navy-top" style="flex: 1; padding: 12px 18px;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                        <span style="background: var(--navy); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; border: 1px solid var(--gold);">C</span>
+                        <h4 style="margin: 0; border: none; padding: 0;">XII.7 a XII.9. Vía Constitucional</h4>
+                    </div>
+                    <p style="font-size: 11px; line-height: 1.35; color: #4B5563;">La **Acción de Amparo Constitucional** como el mecanismo de ejecución preferente de la conminatoria de reincorporación, amparada en los postulados sumariales de la **Ley N° 1468** (Restitución de Derechos Laborales).</p>
+                </div>
+            </div>
+
+            <div class="trigger-questions-box" style="padding: 10px 15px;">
+                <h4><i class="fa-solid fa-comments"></i> Preguntas Detonantes de la Unidad XII (Verbatim)</h4>
+                <div class="trigger-questions-grid" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                    <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>Si la conminatoria de reincorporación es obligatoria, ¿por qué tantos empleadores se niegan a cumplirla?</span></div>
+                    <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿El proceso laboral boliviano es verdaderamente accesible para el trabajador o tiene barreras que dificultan el acceso a la justicia?</span></div>
+                    <div class="trigger-item" style="font-size: 10.5px;"><i class="fa-solid fa-circle-question"></i><span>¿La acción de amparo constitucional es un sustituto del proceso laboral ordinario o son vías complementarias?</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Módulo I - Unidad XII</span><span>Página 17</span></div>
+    </div>
+
+    <!-- LÁMINA 18: UNIDAD XIII - TALLER INTEGRADOR & NOTA METODOLÓGICA -->
+    <div class="slide" id="slide18">
+        <div class="header">
+            <div class="title-block">
+                <span class="main-title">XIII. TALLER INTEGRADOR</span>
+                <span class="breadcrumb">Casos Prácticos, Análisis de Contratos, Despido / Nota Metodológica del Módulo</span>
+            </div>
+            <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <div class="content" style="padding: 15px 40px;">
+            <div class="ecosystem-2col" style="gap: 15px;">
+                <div class="ficha-tech navy-top" style="padding: 10px 15px;">
+                    <h4 style="font-size: 12px; margin-bottom: 5px;">XIII. Taller Integrador (Actividades de Aplicación)</h4>
+                    <ul style="font-size: 10.5px; padding-left: 12px; margin: 0; line-height: 1.35;">
+                        <li><strong>XIII.1. Identificación de una Relación Laboral:</strong> Análisis práctico de situaciones simuladas aplicando el principio de primacía de la realidad frente a contratos simulados de servicios civiles.</li>
+                        <li><strong>XIII.2. Cálculo de Beneficios Sociales:</strong> Ejercicio integral de liquidación de sueldos, indemnización, desahucio, quinquenio y multas de mora salarial (DS 110).</li>
+                        <li><strong>XIII.3. Despido Injustificado:</strong> Selección de estrategias procesales de reincorporación frente a cobro de beneficios.</li>
+                        <li><strong>XIII.4. Auditoría de Contratos:</strong> Identificación de cláusulas nulas por irrenunciabilidad.</li>
+                        <li><strong>XIII.5. Debate Académico:</strong> Contraste técnico-jurídico sobre la viabilidad del modelo protector boliviano y la seguridad jurídica empresarial.</li>
+                    </ul>
+                </div>
+
+                <div class="ficha-tech" style="padding: 10px 15px;">
+                    <h4 style="font-size: 12px; margin-bottom: 5px;">Planificación Metodológica de Sesiones</h4>
+                    <p style="font-size: 10px; color: #4B5563; margin: 0 0 5px 0;">Estructura programada para 8 sesiones académicas (3 a 4 horas c/u):</p>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 9px; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 1.5px solid var(--navy); background: #CFD8DC; font-weight: bold;">
+                                <th style="padding: 2px 4px;">Clase</th>
+                                <th style="padding: 2px 4px;">Unidades Cubiertas</th>
+                                <th style="padding: 2px 4px;">Enfoque Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 2px 4px;"><strong>1ra</strong></td>
+                                <td style="padding: 2px 4px;">I y II</td>
+                                <td style="padding: 2px 4px;">Fundamentos e historia del Derecho del Trabajo en Bolivia.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 2px 4px;"><strong>2da</strong></td>
+                                <td style="padding: 2px 4px;">III y IV</td>
+                                <td style="padding: 2px 4px;">Fuentes normativas, principios constitucionales y garantías.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 2px 4px;"><strong>3ra</strong></td>
+                                <td style="padding: 2px 4px;">V</td>
+                                <td style="padding: 2px 4px;">Relación de dependencia, fraude de ley y contratos.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 2px 4px;"><strong>4ta</strong></td>
+                                <td style="padding: 2px 4px;">VI y VII</td>
+                                <td style="padding: 2px 4px;">Jornadas diurna/nocturna, horas extras y salario dominical.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 2px 4px;"><strong>5ta</strong></td>
+                                <td style="padding: 2px 4px;">VIII y IX</td>
+                                <td style="padding: 2px 4px;">Inamovilidad, vacaciones, despidos y quinquenios.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 2px 4px;"><strong>6ta</strong></td>
+                                <td style="padding: 2px 4px;">X y XI</td>
+                                <td style="padding: 2px 4px;">Seguridad social de corto/largo plazo, teletrabajo y apps.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 2px 4px;"><strong>7ma</strong></td>
+                                <td style="padding: 2px 4px;">XII</td>
+                                <td style="padding: 2px 4px;">Tutela administrativa, ordinaria judicial y amparo.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 2px 4px;"><strong>8va</strong></td>
+                                <td style="padding: 2px 4px;">XIII</td>
+                                <td style="padding: 2px 4px;">Taller Integrador final de resolución de controversias.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Módulo I - Unidad XIII & Fin</span><span>Página 18</span></div>
+    </div>
+
+    </div>
+
+    <!-- JAVASCRIPT CONTROLLER PARA LA TRANSICIÓN HORIZONTAL -->
+    <script>
+        // Array de diapositivas
+        const slides = document.querySelectorAll('.slide');
+        let currentSlideIndex = 0;
+
+        // Mostrar diapositiva inicial
+        showSlide(currentSlideIndex);
+
+        function showSlide(index) {
+            // Validar límites
+            if (index < 0) {
+                currentSlideIndex = 0;
+                return;
+            }
+            if (index >= slides.length) {
+                currentSlideIndex = slides.length - 1;
+                return;
+            }
+
+            // Actualizar clase activa
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Actualizar monitor de página
+            const pageMonitor = document.getElementById('page-monitor');
+            pageMonitor.textContent = `LÁMINA ${index + 1} / ${slides.length}`;
+
+            // Control de visibilidad de flechas flotantes
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            if (index === 0) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'flex';
+            }
+
+            if (index === slides.length - 1) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'flex';
+            }
+        }
+
+        function nextSlide() {
+            currentSlideIndex++;
+            showSlide(currentSlideIndex);
+        }
+
+        function prevSlide() {
+            currentSlideIndex--;
+            showSlide(currentSlideIndex);
+        }
+
+        // Atajos de teclado para el presentador (Flechas izquierda y derecha, barra espaciadora)
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault();
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // Soporte de gestos Swipe para pantallas táctiles (remotos de presentación, tablets)
+        let touchstartX = 0;
+        let touchendX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchstartX = event.touches[0].clientX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchendX = event.changedTouches[0].clientX;
+            handleGesture();
+        });
+
+        function handleGesture() {
+            const threshold = 50; // Margen en pixeles para evitar falsos positivos
+            if (touchendX < touchstartX - threshold) {
+                // Swipe hacia la izquierda -> Siguiente diapositiva
+                nextSlide();
+            }
+            if (touchendX > touchstartX + threshold) {
+                // Swipe hacia la derecha -> Anterior diapositiva
+                prevSlide();
+            }
+        }
+    </script>
+
+</body>
+</html>
